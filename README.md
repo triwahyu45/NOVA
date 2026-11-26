@@ -8,7 +8,7 @@ AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Orche
 
 | Agent | Global Install Path | Project-Local Path |
 | :--- | :--- | :--- |
-| **Antigravity** | `~/.gemini/config/skills/NOVA` | `.agents/skills/NOVA` |
+| **Antigravity** | Global Antigravity skills dir | `.agents/skills/NOVA` |
 | **Claude Code** | `~/.claude/skills/NOVA` | `.claude/skills/NOVA` |
 | **OpenAI Codex** | `~/.codex/skills/NOVA` | `.agents/skills/NOVA` |
 
