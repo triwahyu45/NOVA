@@ -31,6 +31,7 @@ Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using offi
 1. **Zero Quota Leaks**: Always prefer `colab run` (auto-teardown on exit) or explicitly run `colab stop` immediately after downloading output artifacts.
 2. **Zero Credential Leaks**: Never hardcode Google OAuth tokens or Drive credentials inside scripts or skills.
 3. **Pull Artifacts Before Teardown**: Download weights, checkpoints, or rendered outputs locally and verify file sizes before terminating the runtime.
+4. **Hard Cloud GPU Approval Gate (Zero Wasted Quota)**: **NEVER** execute `kaggle kernels push`, `colab run`, or launch any cloud GPU training job until (a) all scripts pass local compile, Pre-Flight Assertions, and local verification/proof-of-gain with 0 cloud quota spent, AND (b) the user **explicitly approves** the finalized plan and tells you to start training.
 
 ---
 

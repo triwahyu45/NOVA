@@ -50,3 +50,32 @@ wsl -d Ubuntu-24.04 -- bash -lc "colab sessions"
 - **Base URL**: `https://colaboratory.googleapis.com/`
 - **OAuth Scope**: `https://www.googleapis.com/auth/colaboratory`
 - **Key Endpoints**: `runtimespecs.list`, `runtimes.create`, `runtimes.list`, `runtimes.get`, `runtimes.delete`
+
+---
+
+## 4. Dead-Ends, Pitfalls & Verified Fixes (WSL2 & `google-colab-cli`)
+
+- **`NoKeyringError` on headless WSL2** -> `[Linux WSL2 lacks a D-Bus SecretService daemon by default]` -> `[Install with keyrings.alt: uv tool install --with keyrings.alt google-colab-cli, export PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring, and set chmod 600 ~/.local/share/python_keyring/keyring_pass.cfg]`.
+- **PowerShell `@' ... '@ | wsl -- bash` fails with `command not found` / `\r`** -> `[PowerShell pipes UTF-8 BOM + CRLF line endings]` -> `[Invoke WSL2 via Python subprocess.run(['wsl', '-d', '<distro>', '--', 'bash', '-s'], input=script.encode('utf-8')) with LF-only strings]`.
+- **`colab upload` / `ContentsClient.upload` silently drops files or writes to `/`** -> `[google-colab-cli 0.8.0 sends "chunk": 1 without final "chunk": -1, and non-empty /api/contents/<path> paths on Colab resolve relative to Linux root / rather than /content/]` -> `[Upload via 4 MB base64 chunks to content/<filename> with "chunk": -1 on the final chunk; download files from /content/ using the content/<filename> prefix]`.
+- **`colab exec` aborts after 30s of quiet training and exits 0 on remote Python tracebacks** -> `[Default --timeout is 30.0s and Jupyter exec prints exceptions without setting a non-zero local exit code]` -> `[Always pass --timeout 0 for long jobs, assert explicit stdout sentinel markers, never run glob.glob('/**/') (freezes kernel on /proc), and inspect live files/checkpoints via HTTP colab ls / ContentsClient.list_dir without interrupting a busy kernel]`.
+- **Launching detached `nohup` training inside Colab via `google-colab-cli` and exiting `colab exec`** -> `[Jupyter kernel sits idle >20 min so Google Colab reclaims/kills the VM]` -> `[Run training in foreground inside colab exec --timeout 0 driven by a detached local WSL nohup daemon, plus S3 auto-save/resume every 100 steps]`.
+- **Uploading raw 5+ GB F5-TTS checkpoints to HF S3 hits `ReadTimeoutError` (plus Python 3.13 `files("f5_tts")` returns `MultiplexedPath`)** -> `[Raw F5-TTS checkpoints include ~4 GB of AdamW optimizer states, and PEP 420 namespace packages lack __init__.py]` -> `[Use Path(f5_tts.api.__file__).parent, pass --pretrain to prepare_csv_wavs.py, prune checkpoints on CPU to {"ema_model_state_dict": fp16} (~643 MB), and set botocore Config(read_timeout=300)]`.
+
+---
+
+## 5. Kaggle CLI (`uvx`) — 12-Hour Server-Side GPU Training (Zero Idle Timeout)
+
+When Colab Free's 20-minute idle/headless WebSocket timeout blocks long training, push a private **Kaggle** GPU kernel (`30 hrs/week` free quota, `12 hrs/run` server-side commit that survives closing browser/laptop):
+
+```powershell
+# Note: uvx requires --with six because kaggle CLI's UploadFile imports six without declaring it
+$env:KAGGLE_API_TOKEN = "<token>"
+uvx --with six --from kaggle kaggle kernels push -p <stage_dir> --accelerator NvidiaTeslaT4
+uvx --with six --from kaggle kaggle kernels status <username>/<kernel-slug>
+```
+
+- **Important Rules:**
+  - Set `CUDA_VISIBLE_DEVICES=0` for single-GPU scripts on Kaggle's `T4 x2` (`NvidiaTeslaT4`) to prevent multi-GPU DDP hangs.
+  - Store cloned repos, HuggingFace models, datasets, and intermediate checkpoints in `/tmp/` (not `/kaggle/working/`, which has a 20 GB output limit) and stream checkpoints/logs to external S3 (`aina-voice-studio`).
+  - Always clean up any temporary staged `.py` file containing injected env secrets immediately after `kaggle kernels push`.
