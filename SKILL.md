@@ -1,6 +1,6 @@
 ---
 name: NOVA
-description: Cloud GPU/TPU compute offloading and Google Colab runtime orchestration via official colab-mcp, google-colab-cli (native Linux/macOS or Windows WSL2), and colaboratory.googleapis.com REST API. Use when offloading heavy ML training (YOLOv8, MuJoCo RL), Whisper large-v3, Wan 2.1, ComfyUI+FLUX, VoiceStudio/GPT-SoVITS, or remote Python/Jupyter jobs to free cloud GPUs.
+description: Cloud GPU/TPU offloading & Google Colab orchestration via colab-mcp, google-colab-cli, and REST API for heavy ML (YOLOv8, MuJoCo RL, Whisper, Wan 2.1, ComfyUI, GPT-SoVITS).
 ---
 
 # NOVA — Google Colab & Cloud GPU Offloading
