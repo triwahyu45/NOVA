@@ -1,6 +1,8 @@
 ---
-name: NOVA
-description: Cloud GPU/TPU offloading & Google Colab orchestration via colab-mcp, google-colab-cli, and REST API for heavy ML (YOLOv8, MuJoCo RL, Whisper, Wan 2.1, ComfyUI, GPT-SoVITS).
+name: nova
+description: Cloud GPU/TPU offloading & notebook orchestration via Colab CLI/REST API and Kaggle fallback for heavy ML training and video/audio inference (Wan 2.2, YOLOv8/RF-DETR, MuJoCo RL, Whisper, GPT-SoVITS) with strict Free vs Paid ToS guardrails. Use when offloading heavy GPU workloads to cloud notebooks. Do NOT use for local lightweight CPU/FFmpeg tasks (use studio or sonic).
+license: MIT
+compatibility: Python 3.10+, Google Colab CLI/API, Kaggle Notebooks
 ---
 
 # NOVA — Google Colab & Cloud GPU Offloading
@@ -19,10 +21,30 @@ Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using offi
 
 ---
 
+## Colab Free vs Paid ToS Matrix & Kaggle Fallback
+
+| Workload / Access | Colab Free (0 Compute Units) | Colab Pro / Pay-As-You-Go | Free Fallback |
+| :--- | :--- | :--- | :--- |
+| **Notebook cells / `colab run` scripts** | Allowed (ephemeral T4, subject to idle/quota limits) | Allowed (T4/L4/A100) | **Kaggle Notebooks** (30h/wk T4×2 / P100) |
+| **`colab ssh` / remote desktop** | **Disallowed** per Colab FAQ (risk of abrupt termination) | Allowed with compute units | Local host / `warp` |
+| **Interactive Web UIs (ComfyUI / A1111)** | **Disallowed** on free tier | Allowed with compute units | Local RTX / Kaggle headless batch script |
+
+## Single-Source Cloud GPU Model Table (Owned by `nova`)
+*(Other skills reference this table instead of duplicating model versions.)*
+
+| Model | License | Min VRAM | Notes |
+| :--- | :--- | :--- | :--- |
+| **Wan 2.2** (`Wan-Video/Wan2.2`) | Apache-2.0 | 16–24 GB (T4/L4 quantized, A100 full) | Replaces Wan 2.1 for open-source T2V/I2V |
+| **LTX-2.x** (Lightricks) | Free under \$10M annual revenue | LTX-2.5 needs **>= 32 GB** (A100/H100; does not fit T4/L4) | Verify exact release license before commercial use |
+| **faster-whisper `large-v3`** | MIT | 4–8 GB | Fast audio/subtitle transcription |
+| **RF-DETR / YOLOv8** | Apache-2.0 / AGPL-3.0 | 4–8 GB | See `titan/references/detector-choice.md` for license choice |
+
+---
+
 ## Cross-Skill GPU Offload Playbooks
 
-- **`TITAN` (Robotics & Edge CV)**: Offload **YOLOv8** training and **MuJoCo RL** rollouts to Colab T4/L4/A100 GPUs via `colab run`, then pull `.pt` / `.onnx` weights back locally for NUC/edge deployment.
-- **`STUDIO` & `STACK` (Media & OSS AI)**: Run **faster-whisper `large-v3`**, **Wan 2.1**, **ComfyUI + FLUX**, or **VoiceStudio / GPT-SoVITS** on Colab GPUs instead of paying for SaaS subscriptions.
+- **`titan` (Robotics & Edge CV)**: Offload **RF-DETR / YOLOv8** training and **MuJoCo RL** rollouts to Colab/Kaggle GPUs via batch `colab run`, then pull `.pt` / `.onnx` weights back locally for NUC/edge deployment.
+- **`studio` & `stack` (Media & OSS AI)**: Run **faster-whisper `large-v3`**, **Wan 2.2** (batch notebook script), or **GPT-SoVITS** on cloud GPUs (reserve interactive ComfyUI UI strictly for paid Colab units or local GPU).
 
 ---
 
