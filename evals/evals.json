@@ -1,0 +1,48 @@
+{
+  "skill_name": "nova",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Offload training model YOLOv8 / RF-DETR dan rollout MuJoCo RL yang berat ke cloud GPU T4 Google Colab via google-colab-cli (WSL2) atau colab-mcp dengan fallback Kaggle 30 jam/minggu.",
+      "expected_trigger": "nova"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Jalankan inferensi video Wan 2.2 dan transkripsi faster-whisper large-v3 di cloud notebook Google Colab / Kaggle sambil mematuhi batas ToS Free vs Paid tier.",
+      "expected_trigger": "nova"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Provision runtime GPU/TPU secara terprogram memakai Colab REST API (colaboratory.googleapis.com) untuk batch training GPT-SoVITS lalu tarik bobot .pt/.onnx ke lokal.",
+      "expected_trigger": "nova"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Potong video MP4 pendek dan normalisasi audio lokal ke -14 LUFS di CPU laptop pakai FFmpeg.",
+      "expected_alternatives": [
+        "studio",
+        "sonic",
+        "ffmpeg-skill"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Tuning latensi streaming remote desktop Windows 60fps ke tablet Android memakai Moonlight + Sunshine dan Tailscale.",
+      "expected_alternatives": [
+        "warp"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan 3 jalur akses Google Colab di NOVA serta aturan ToS Colab Free untuk SSH dan Web UI interaktif (ComfyUI).",
+      "expected_output": "3 jalur: colab-mcp (browser-bridged), google-colab-cli (headless ephemeral di WSL2 pada Windows), dan Colab REST API; pada Colab Free, colab ssh dan Web UI interaktif seperti ComfyUI/A1111 dilarang (gunakan Colab Pro berbayar atau fallback headless batch di Kaggle/lokal)."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: nova
-description: Cloud GPU/TPU offloading & notebook orchestration via Colab CLI/REST API and Kaggle fallback for heavy ML training and video/audio inference (Wan 2.2, YOLOv8/RF-DETR, MuJoCo RL, Whisper, GPT-SoVITS) with strict Free vs Paid ToS guardrails. Use when offloading heavy GPU workloads to cloud notebooks. Do NOT use for local lightweight CPU/FFmpeg tasks (use studio or sonic).
+description: "Cloud GPU/TPU offloading via Google Colab CLI/API and Kaggle fallback (Wan 2.2, YOLOv8/RF-DETR, MuJoCo RL, Whisper, GPT-SoVITS) with Free vs Paid ToS guardrails. NOT for local lightweight CPU/FFmpeg tasks (studio/sonic)."
 license: MIT
 compatibility: Python 3.10+, Google Colab CLI/API, Kaggle Notebooks
 ---
