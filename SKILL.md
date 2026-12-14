@@ -72,3 +72,7 @@ Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using offi
 Before reporting any Colab/cloud GPU task done:
 1. Verify the remote script exited cleanly (`returncode == 0`) and confirm downloaded artifacts exist locally with non-zero size / valid load test.
 2. Confirm no idle GPU runtime is left running (`colab sessions` clean or `colab stop` executed) so free quota is preserved.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill NOVA --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
