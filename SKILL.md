@@ -54,6 +54,10 @@ Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using offi
 2. **Zero Credential Leaks**: Never hardcode Google OAuth tokens or Drive credentials inside scripts or skills.
 3. **Pull Artifacts Before Teardown**: Download weights, checkpoints, or rendered outputs locally and verify file sizes before terminating the runtime.
 4. **Hard Cloud GPU Approval Gate (Zero Wasted Quota)**: **NEVER** execute `kaggle kernels push`, `colab run`, or launch any cloud GPU training job until (a) all scripts pass local compile, Pre-Flight Assertions, and local verification/proof-of-gain with 0 cloud quota spent, AND (b) the user **explicitly approves** the finalized plan and tells you to start training.
+5. **Hard Colab Free Checkpoint Persistence (`> 25 min` Ban on Ephemeral-Only Storage)**: `google-colab-cli` WebSockets routinely drop at `~30–35 min` (`RuntimeError: Connection was lost.`) and Colab Free reclaims the headless VM `~20–25 min` later, wiping `/tmp` and `/content`. **NEVER** launch a `> 25 min` Colab Free training job that only bundles/downloads checkpoints at the end. Always enforce one of:
+   - **Per-checkpoint off-VM sync** inside the training loop/watcher (push every `save_interval` checkpoint immediately to Google Drive, HF Hub, S3, or pull it locally over HTTP `ContentsClient.download` the instant `step_XXXX` appears in `colab ls`), OR
+   - **Chunked `<= 25 min` runs** (e.g. `<= 400` steps per run: finish → download locally → resume if needed), OR
+   - **Kaggle Notebooks** (`12 hr` server-side commit, immune to local WebSocket drops).
 
 ---
 
