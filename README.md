@@ -1,6 +1,6 @@
 # NOVA — Google Colab & Cloud GPU Offloading
 
-![NOVA Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_nova.jpg)
+![NOVA preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using official `colab-mcp`, `google-colab-cli` (native Linux/macOS or Windows WSL2), and `colaboratory.googleapis.com` REST API.
 
