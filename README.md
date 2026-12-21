@@ -48,3 +48,7 @@ git clone https://github.com/triwahyu45/NOVA.git ~/.claude/skills/NOVA
 ## When to Trigger / Search Keywords
 
 `nova`, `google colab`, `colab-mcp`, `google-colab-cli`, `cloud gpu`, `free t4 gpu`, `offload training`, `colab run`, `whisper colab`, `yolov8 colab`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).

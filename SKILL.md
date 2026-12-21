@@ -74,6 +74,8 @@ Before reporting any Colab/cloud GPU task done:
 2. Confirm no idle GPU runtime is left running (`colab sessions` clean or `colab stop` executed) so free quota is preserved.
 - Estimate VRAM before reserving a GPU with [gpu_plan.py](scripts/gpu_plan.py): `python -B scripts/gpu_plan.py --params-b 7 --precision int8 --workload infer --json`.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).
