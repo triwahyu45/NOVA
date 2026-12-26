@@ -1,10 +1,45 @@
 {
-  "job_name": "render-smoke-test",
+  "schema_version": "1.0",
+  "job_name": "wan-or-cv-batch-job",
   "backend": "colab-cli",
+  "fallback_backend": "kaggle-notebooks",
   "gpu_tier": "T4",
-  "dry_run_steps": 1,
-  "max_runtime_minutes": 25,
-  "checkpoint_dir": "outputs/checkpoints",
-  "artifacts_required": ["outputs/result.mp4", "outputs/metrics.json"],
-  "auto_stop_on_finish": true
+  "model": {
+    "name": "your-model-id",
+    "precision": "int8",
+    "quantization": "bitsandbytes-nf4-or-none",
+    "vram_budget_gb": 14.0
+  },
+  "data": {
+    "dataset_source": "${DATASET_URI_OR_DRIVE_PATH}",
+    "local_cache_dir": "data/cache",
+    "verify_checksum": true
+  },
+  "execution": {
+    "entrypoint": "train.py",
+    "dry_run_steps": 1,
+    "save_interval_steps": 100,
+    "max_runtime_minutes": 25,
+    "timeout_seconds": 1500
+  },
+  "checkpointing": {
+    "local_dir": "outputs/checkpoints",
+    "off_vm_sync_enabled": true,
+    "off_vm_target": "${CHECKPOINT_SYNC_TARGET}",
+    "notes": "Colab Free WebSockets drop around 30-35 min. Sync every checkpoint off-VM or chunk runs <= 25 min."
+  },
+  "artifacts_required": [
+    "outputs/checkpoints/latest.safetensors",
+    "outputs/metrics.json"
+  ],
+  "cleanup": {
+    "auto_stop_on_finish": true,
+    "stop_command": "colab stop",
+    "verify_local_size_before_stop": true
+  },
+  "kaggle_fallback": {
+    "accelerator": "T4x2",
+    "max_session_hours": 12,
+    "notes": "Use when a single run exceeds 25 min without live off-VM sync."
+  }
 }
