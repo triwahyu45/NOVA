@@ -1,0 +1,10 @@
+{
+  "job_name": "render-smoke-test",
+  "backend": "colab-cli",
+  "gpu_tier": "T4",
+  "dry_run_steps": 1,
+  "max_runtime_minutes": 25,
+  "checkpoint_dir": "outputs/checkpoints",
+  "artifacts_required": ["outputs/result.mp4", "outputs/metrics.json"],
+  "auto_stop_on_finish": true
+}
