@@ -1,6 +1,6 @@
 ---
 name: nova
-description: "Cloud GPU/TPU offloading via Google Colab CLI/API and Kaggle fallback (Wan 2.2, YOLOv8/RF-DETR, MuJoCo RL, Whisper, GPT-SoVITS) with Free vs Paid ToS guardrails. NOT for local lightweight CPU/FFmpeg tasks (studio/sonic)."
+description: "Cloud GPU/TPU offloading via Google Colab CLI/API and Kaggle fallback (Wan 2.2, YOLOv8/RF-DETR, MuJoCo RL, Whisper, GPT-SoVITS) with Free vs Paid ToS guardrails. Use when offloading heavy ML training, diffusion, or transcription to cloud GPUs. NOT for local lightweight CPU/FFmpeg tasks (studio/sonic)."
 license: MIT
 compatibility: Python 3.10+, Google Colab CLI/API, Kaggle Notebooks
 ---
@@ -8,6 +8,7 @@ compatibility: Python 3.10+, Google Colab CLI/API, Kaggle Notebooks
 # NOVA — Google Colab & Cloud GPU Offloading
 
 Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using official open-source tooling so local hardware never bottlenecks on heavy ML training, transcription, or diffusion workloads.
+- **Golden Starter**: [`templates/colab_job_manifest.json`](templates/colab_job_manifest.json) (VRAM budget, checkpoint off-VM sync, timeout, `colab stop` hook & Kaggle fallback).
 
 ---
 
@@ -66,6 +67,25 @@ Orchestrates free cloud CPU/GPU/TPU burst compute on **Google Colab** using offi
 - **[`references/colab-cli-and-api.md`](references/colab-cli-and-api.md)** — Full `google-colab-cli` command reference, Windows WSL2 wrapper syntax, `colab-mcp` setup, and REST API endpoints.
 
 ---
+
+## Quick Workflow
+
+1. Copy [`templates/colab_job_manifest.json`](templates/colab_job_manifest.json) and estimate VRAM locally with `python -B scripts/gpu_plan.py --params-b 7 --precision int8 --workload infer --json`.
+2. Verify scripts compile locally with 0 cloud quota spent and get explicit user approval before launching.
+3. Run chunked `<= 25 min` Colab jobs (with off-VM checkpoint sync) or move long runs to Kaggle (`12h` commit).
+4. Pull outputs locally, verify sizes/load tests, then execute `colab stop` immediately.
+
+## Top Pitfalls
+
+- Running `> 25 min` Colab Free jobs without off-VM checkpoint sync (WebSocket drop wipes `/content`).
+- Launching `colab ssh` or interactive ComfyUI on Colab Free (violates FAQ and risks termination).
+- Forgetting to pull artifacts and verify non-zero file sizes before shutting down the VM.
+- Skipping local syntax/VRAM checks and burning cloud quota on trivial import errors.
+
+## Example Prompt → Output
+
+- **Prompt:** "Plan VRAM and manifest settings for an INT8 7B inference job on Colab T4."
+- **Output:** `gpu_plan.py` JSON estimate + filled `colab_job_manifest.json` (`gpu_tier: "T4"`, `max_runtime_minutes: 25`, `off_vm_sync_enabled: true`, `stop_command: "colab stop"`).
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
