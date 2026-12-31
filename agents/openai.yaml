@@ -1,0 +1,4 @@
+interface:
+  display_name: "NOVA"
+  short_description: "Estimate GPU needs and plan cloud compute workloads."
+  brand_color: "#06B6D4"
